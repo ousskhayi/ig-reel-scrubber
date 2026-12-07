@@ -1,0 +1,83 @@
+@font-face {
+  font-family: "IRS Geist";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Theme: oussama-khayi.com (dark) */
+#irs-root {
+  --irs-accent: #c2f33e;
+  --irs-track: rgba(250, 250, 250, 0.25);
+  --irs-buffer: rgba(250, 250, 250, 0.4);
+  --irs-bubble-bg: rgba(10, 10, 10, 0.88);
+  --irs-bubble-fg: #fafafa;
+  --irs-bubble-border: rgba(250, 250, 250, 0.12);
+  --irs-font: "IRS Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  position: fixed;
+  z-index: 2147483000;
+  height: 28px;
+  display: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  font-family: var(--irs-font);
+}
+#irs-root.irs-show { display: block; }
+
+#irs-root .irs-track {
+  position: absolute;
+  left: 0; right: 0; bottom: 6px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--irs-track);
+  overflow: hidden;
+  transition: height 0.15s ease, bottom 0.15s ease;
+}
+#irs-root .irs-buffer,
+#irs-root .irs-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0;
+}
+#irs-root .irs-buffer { background: var(--irs-buffer); }
+#irs-root .irs-fill { background: var(--irs-accent); }
+
+#irs-root .irs-thumb {
+  position: absolute;
+  bottom: 7.5px;
+  width: 12px; height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--irs-accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transform: translateY(50%) scale(0);
+  transition: transform 0.15s ease;
+}
+
+#irs-root:hover .irs-track,
+#irs-root.irs-drag .irs-track { height: 6px; bottom: 4.5px; }
+#irs-root:hover .irs-thumb,
+#irs-root.irs-drag .irs-thumb { transform: translateY(50%) scale(1); }
+#irs-root.irs-drag .irs-thumb { transform: translateY(50%) scale(1.3); }
+
+#irs-root .irs-bubble {
+  position: absolute;
+  bottom: 22px;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--irs-bubble-bg);
+  border: 1px solid var(--irs-bubble-border);
+  color: var(--irs-bubble-fg);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+#irs-root:hover .irs-bubble,
+#irs-root.irs-drag .irs-bubble { opacity: 1; }
+#irs-root.irs-notime:not(.irs-drag) .irs-bubble { opacity: 0; }
